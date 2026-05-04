@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Revelación de Género</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(#f6efe9,#efe3d7);
+    text-align:center;
+}
+
+/* TARJETA */
+.card{
+    background:#ffffffee;
+    max-width:380px;
+    margin:30px auto;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* TITULOS */
+.titulo{
+    font-family:'Great Vibes',cursive;
+    font-size:48px;
+    color:#8c6f5a;
+}
+
+.sub{
+    font-family:'Playfair Display',serif;
+    color:#a98b73;
+}
+
+/* OSITOS CSS */
+.bears{
+    display:flex;
+    justify-content:space-between;
+    margin:20px 0;
+}
+
+.bear{
+    width:80px;
+    height:80px;
+    background:#d8c3b0;
+    border-radius:50%;
+    position:relative;
+}
+
+.bear::before, .bear::after{
+    content:"";
+    position:absolute;
+    width:30px;
+    height:30px;
+    background:#d8c3b0;
+    border-radius:50%;
+    top:-10px;
+}
+
+.bear::before{ left:-5px;}
+.bear::after{ right:-5px;}
+
+/* BOTONES */
+.button{
+    display:block;
+    margin:10px auto;
+    padding:14px;
+    width:90%;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:500;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.ubicacion{ background:#bfa58a; color:white; }
+.confirmar{ background:#d8a48f; color:white; }
+.vestimenta{ background:#f2e6db; color:#6e5a4d; }
+
+/* SOBRE */
+#sobre{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#f5f1ec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+#sobre button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:#bfa58a;
+    color:white;
+}
+
+/* MÚSICA */
+.music{
+    position:fixed;
+    top:15px;
+    right:15px;
+    background:#bfa58a;
+    color:white;
+    padding:10px;
+    border-radius:50%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SOBRE -->
+<div id="sobre">
+<h2>Merary y Jesús</h2>
+<p>Te invitan a su revelación</p>
+<button onclick="abrir()">Abrir invitación 💌</button>
+</div>
+
+<!-- MÚSICA -->
+<div class="music" onclick="musica()">🎵</div>
+
+<audio id="audio" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<!-- CONTENIDO -->
+<div class="card" id="contenido" style="display:none;">
+
+<p class="sub">Un pequeño secreto está por revelarse…</p>
+
+<div class="titulo">Revelación</div>
+<div class="sub">de GÉNERO</div>
+
+<p><strong>Merary y Jesús 🤍</strong></p>
+
+<!-- OSITOS -->
+<div class="bears">
+<div class="bear"></div>
+<div class="bear"></div>
+</div>
+
+<p>Acompáñanos a descubrir si nuestro bebé será…</p>
+<h3>¿Niño o Niña?</h3>
+
+<p>📅 31 de mayo del 2026<br>
+⏰ 5:00 PM<br>
+📍 Palapa Lux Eventos</p>
+
+<a class="button ubicacion" href="https://maps.google.com/?q=Palapa+Lux+Eventos" target="_blank">
+📍 Ver ubicación
+</a>
+
+<a class="button confirmar" href="#" onclick="confirmar()">
+💬 Confirmar asistencia
+</a>
+
+<a class="button vestimenta" href="#" onclick="alert('Usa alguna prenda blanca 🤍')">
+👗 Código de vestimenta
+</a>
+
+</div>
+
+<script>
+function abrir(){
+document.getElementById("sobre").style.display="none";
+document.getElementById("contenido").style.display="block";
+}
+
+function confirmar(){
+alert("🤍 Gracias por confirmar 🤍");
+}
+
+function musica(){
+var a=document.getElementById("audio");
+a.paused?a.play():a.pause();
+}
+</script>
+
+</body>
+</html>
